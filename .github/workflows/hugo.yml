@@ -1,0 +1,266 @@
+html
+<\!DOCTYPE html\>
+<html lang\="ru"\>
+<head\>
+  <meta charset\="UTF\-8" /\>
+  <meta name\="viewport" content\="width\=device\-width, initial\-scale\=1" /\>
+  <title\>SUN lighting – трековое освещение</title\>
+  <style\>
+    /\* Цвета \*/
+    :root \{
+      \-\-black: \#000000;
+      \-\-white: \#ffffff;
+      \-\-orange: \#FF6600;
+    \}
+    /\* Сброс \*/
+    \* \{
+      box\-sizing: border\-box;
+      margin: 0;
+      padding: 0;
+      font\-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans\-serif;
+    \}
+    body \{
+      background: var\(\-\-black\);
+      color: var\(\-\-white\);
+      line\-height: 1\.6;
+    \}
+    header \{
+      background: var\(\-\-black\);
+      border\-bottom: 2px solid var\(\-\-orange\);
+      padding: 1rem 2rem;
+      display: flex;
+      align\-items: center;
+      justify\-content: space\-between;
+      flex\-wrap: wrap;
+    \}
+    /\* Логотип \*/
+    \.logo \{
+      color: var\(\-\-orange\); /\* оранжевый \*/
+      user\-select: none;
+      cursor: default;
+      line\-height: 1;
+      max\-width: 280px;
+      font\-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans\-serif;
+    \}
+    \.logo\-sun \{
+      font\-size: 3rem;
+      font\-weight: 700;
+      letter\-spacing: 0\.05em;
+      display: block;
+      font\-family: 'Orbitron', sans\-serif;
+      text\-transform: uppercase;
+      line\-height: 1;
+    \}
+    \.logo\-lighting \{
+      font\-size: 1\.5rem;
+      font\-weight: 600;
+      display: block;
+      margin\-top: \-8px;
+      text\-transform: lowercase;
+    \}
+    \.logo\-tagline \{
+      font\-size: 1rem;
+      font\-weight: 500;
+      margin\-top: 4px;
+      opacity: 0\.85;
+    \}
+
+    nav a \{
+      color: var\(\-\-white\);
+      text\-decoration: none;
+      margin\-left: 2rem;
+      font\-weight: 600;
+      transition: color 0\.3s ease;
+    \}
+    nav a:hover \{
+      color: var\(\-\-orange\);
+    \}
+    main \{
+      max\-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    \}
+    \.banner \{
+      background: linear\-gradient\(135deg, \#111111 0%, \#222222 100%\);
+      padding: 3rem 2rem;
+      border\-radius: 8px;
+      text\-align: center;
+      margin\-bottom: 3rem;
+    \}
+    \.banner h1 \{
+      font\-size: 2\.8rem;
+      margin\-bottom: 0\.5rem;
+      color: var\(\-\-orange\);
+      font\-family: 'Orbitron', sans\-serif;
+      text\-transform: uppercase;
+      letter\-spacing: 3px;
+    \}
+    \.banner p \{
+      font\-size: 1\.2rem;
+      color: var\(\-\-white\);
+    \}
+    \.products \{
+      display: grid;
+      grid\-template\-columns: repeat\(auto\-fit, minmax\(240px, 1fr\)\);
+      gap: 2rem;
+    \}
+    \.product\-card \{
+      background: \#111111;
+      border: 1px solid var\(\-\-orange\);
+      border\-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      flex\-direction: column;
+      align\-items: center;
+      transition: box\-shadow 0\.3s ease;
+      cursor: pointer;
+    \}
+    \.product\-card:hover \{
+      box\-shadow: 0 0 10px var\(\-\-orange\);
+    \}
+    \.product\-image \{
+      width: 100%;
+      max\-width: 200px;
+      height: 140px;
+      background: \#222222;
+      border\-radius: 6px;
+      margin\-bottom: 1rem;
+      /\* Заглушка: здесь позже можно вставить изображение \*/
+      display: flex;
+      align\-items: center;
+      justify\-content: center;
+      color: var\(\-\-orange\);
+      font\-weight: 700;
+      font\-size: 1\.2rem;
+      user\-select: none;
+    \}
+    \.product\-title \{
+      font\-size: 1\.4rem;
+      margin\-bottom: 0\.5rem;
+      color: var\(\-\-white\);
+      font\-weight: 700;
+        \}
+    \.product\-price \{
+      color: var\(\-\-orange\);
+      font\-weight: 700;
+      margin\-bottom: 1rem;
+      font\-size: 1\.1rem;
+    \}
+    \.btn\-buy \{
+      border: 2px solid var\(\-\-orange\);
+      background: transparent;
+      color: var\(\-\-orange\);
+      padding: 0\.5rem 1rem;
+
+border\-radius: 4px;
+      font\-weight: 700;
+      cursor: pointer;
+      transition: background\-color 0\.3s ease, color 0\.3s ease;
+      text\-transform: uppercase;
+    \}
+    \.btn\-buy:hover \{
+      background: var\(\-\-orange\);
+      color: var\(\-\-black\);
+    \}
+    footer \{
+      text\-align: center;
+      padding: 1\.5rem 2rem;
+      background: var\(\-\-black\);
+      border\-top: 2px solid var\(\-\-orange\);
+      margin\-top: 4rem;
+      font\-size: 0\.9rem;
+      color: var\(\-\-white\);
+    \}
+
+    /\* Подключим шрифт Orbitron из Google Fonts \*/
+    @import url\('https://fonts\.googleapis\.com/css2?family\=Orbitron:wght@700&display\=swap'\);
+
+    /\* Адаптив \*/
+    @media \(max\-width: 600px\) \{
+      header \{
+        flex\-direction: column;
+        align\-items: flex\-start;
+      \}
+      nav \{
+        margin\-top: 1rem;
+      \}
+      nav a \{
+        margin\-left: 0;
+        margin\-right: 1rem;
+      \}
+      \.products \{
+        grid\-template\-columns: 1fr;
+      \}
+    \}
+  </style\>
+</head\>
+<body\>
+  <header\>
+    <div class\="logo" role\="img" aria\-label\="Логотип SUN lighting"\>
+      <span class\="logo\-sun"\>SUN</span\>
+      <span class\="logo\-lighting"\>lighting</span\>
+      <span class\="logo\-tagline"\>системы трекового освещения</span\>
+    </div\>
+    <nav\>
+      <a href\="\#"\>Главная</a\>
+      <a href\="\#"\>Каталог</a\>
+      <a href\="\#"\>Контакты</a\>
+    </nav\>
+  </header\>
+  <main\>
+    <section class\="banner" aria\-label\="Главный баннер"\>
+      <h1\>Современное трековое освещение</h1\>
+      <p\>Надежные системы освещения для вашего пространства в стиле хай\-тек</p\>
+    </section\>
+
+    <section class\="products" aria\-label\="Каталог товаров"\>
+      <article class\="product\-card" tabindex\="0"\>
+        <div class\="product\-image"\>MG26</div\>
+        <h2 class\="product\-title"\>Система MG26</h2\>
+        <div class\="product\-price"\>от 12 500 ₽</div\>
+        <button class\="btn\-buy" aria\-label\="Купить MG26"\>В корзину</button\>
+      </article\>
+      <article class\="product\-card" tabindex\="0"\>
+        <div class\="product\-image"\>UN5</div\>
+        <h2 class\="product\-title"\>Система UN5</h2\>
+        <div class\="product\-price"\>от 14 000 ₽</div\>
+        <button class\="btn\-buy" aria\-label\="Купить UN5"\>В корзину</button\>
+      </article\>
+      <article class\="product\-card" tabindex\="0"\>
+        <div class\="product\-image"\>L20</div\>
+        <h2 class\="product\-title"\>Система L20</h2\>
+        <div class\="product\-price"\>от 13 200 ₽</div\>
+        <button class\="btn\-buy" aria\-label\="Купить L20"\>В корзину</button\>
+      </article\>
+      <article class\="product\-card" tabindex\="0"\>
+       <div class\="product\-image"\>UN5</div\>
+        <h2 class\="product\-title"\>Система UN5</h2\>
+        <div class\="product\-price"\>от 14 000 ₽</div\>
+        <button class\="btn\-buy" aria\-label\="Купить UN5"\>В корзину</button\>
+      </article\>
+      <article class\="product\-card" tabindex\="0"\>
+        <div class\="product\-image"\>L20</div\>
+        <h2 class\="product\-title"\>Система L20</h2\>
+        <div class\="product\-price"\>от 13 200 ₽</div\>
+        <button class\="btn\-buy" aria\-label\="Купить L20"\>В корзину</button\>
+      </article\>
+      <article class\="product\-card" tabindex\="0"\>
+        <div class\="product\-image"\>S10</div\>
+        <h2 class\="product\-title"\>Система S10</h2\>
+        <div class\="product\-price"\>от 11 800 ₽</div\>
+        <button class\="btn\-buy" aria\-label\="Купить S10"\>В корзину</button\>
+      </article\>
+      <article class\="product\-card" tabindex\="0"\>
+        <div class\="product\-image"\>UT16</div\>
+        <h2 class\="product\-title"\>Система UT16</h2\>
+        <div class\="product\-price"\>от 15 500 ₽</div\>
+        <button class\="btn\-buy" aria\-label\="Купить UT16"\>В корзину</button\>
+      </article\>
+    </section\>
+  </main\>
+  <footer\>
+    © 2024 SUN lighting – Все права защищены\.<br/\>
+    Телефон: \+7 \(495\) 123\-45\-67 \| Email: info@sunlighting\.ru
+  </footer\>
+</body\>
+</html\>
